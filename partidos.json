@@ -1,0 +1,252 @@
+{
+    "octavos": [
+        {
+            "equipoA": "Havanna Negro",
+            "equipoB": "Block",
+            "ganador": null,
+            "votos":{
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+        },
+        {
+            "equipoA": "Fantoche Triple Negro",
+            "equipoB": "Dulce latido",
+            "ganador": null,
+            "votos":{
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+        },
+        {
+            "equipoA": "Havanna Blanco",
+            "equipoB": "Fulbito",
+            "ganador": null,
+            "votos":{
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+        },
+        {
+            "equipoA": "Pepito",
+            "equipoB": "Toddy",
+            "ganador": null,
+            "votos":{
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+        },
+        {
+            "equipoA": "Dulce Malbec",
+            "equipoB": "Rasta Negro",
+            "ganador": null,
+            "votos":{
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+        },
+        {
+            "equipoA": "Jorgito Negro",
+            "equipoB": "Havanna 70%",
+            "ganador": null,
+            "votos":{
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+        },
+        {
+            "equipoA": "Bon o Bon",
+            "equipoB": "Jorgito Blanco",
+            "ganador": null,
+            "votos":{
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+        },
+        {
+            "equipoA": "Rasta Blanco",
+            "equipoB": "Tri Shot",
+            "ganador": null,
+            "votos":{
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+        }
+    ],
+    "cuartos": [
+        { 
+            "equipoA": null, 
+            "equipoB": null, 
+            "ganador": null,
+            "votos":
+            {
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+         },
+        { 
+            "equipoA": null,
+            "equipoB": null,
+            "ganador": null,
+            "votos":
+            {
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+         },
+        { 
+            "equipoA": null, 
+            "equipoB": null, 
+            "ganador": null,
+            "votos":{
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+        },
+        { 
+            "equipoA": null, 
+            "equipoB": null, 
+            "ganador": null,
+            "votos":{
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+        }
+    ],
+    "semis": [
+        { 
+            "equipoA": null, 
+            "equipoB": null, 
+            "ganador": null,
+            "votos":{
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+        },
+        {
+            "equipoA": null,
+            "equipoB": null,
+            "ganador": null,
+            "votos":{
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+        }
+    ],
+    "final": [
+        { 
+            "equipoA": null, 
+            "equipoB": null, 
+            "ganador": null,
+            "votos":{
+                "tomi": null,
+                "martin": null,
+                "facu": null,
+                "cristian": null,
+                "ariel": null,
+                "gonzalo": null,
+                "lucas": null,
+                "valen": null,
+                "juan": null
+            }
+        }
+    ]
+}

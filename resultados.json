@@ -1,0 +1,250 @@
+{
+  "octavos": [
+    {
+      "equipoA": "Havanna Negro",
+      "equipoB": "Block",
+      "ganador": "Havanna Negro",
+      "votos": {
+        "tomi": "Havanna Negro",
+        "martin": "Havanna Negro",
+        "facu": null,
+        "cristian": null,
+        "ariel": null,
+        "gonzalo": null,
+        "lucas": null,
+        "valen": null,
+        "juan": null
+      }
+    },
+    {
+      "equipoA": "Fantoche Triple Negro",
+      "equipoB": "Dulce latido",
+      "ganador": "Fantoche Triple Negro",
+      "votos": {
+        "tomi": "Fantoche Triple Negro",
+        "martin": null,
+        "facu": null,
+        "cristian": null,
+        "ariel": null,
+        "gonzalo": null,
+        "lucas": null,
+        "valen": null,
+        "juan": null
+      }
+    },
+    {
+      "equipoA": "Havanna Blanco",
+      "equipoB": "Fulbito",
+      "ganador": "Fulbito",
+      "votos": {
+        "tomi": "Fulbito",
+        "martin": null,
+        "facu": null,
+        "cristian": null,
+        "ariel": null,
+        "gonzalo": null,
+        "lucas": null,
+        "valen": null,
+        "juan": null
+      }
+    },
+    {
+      "equipoA": "Pepito",
+      "equipoB": "Toddy",
+      "ganador": "Pepito",
+      "votos": {
+        "tomi": "Pepito",
+        "martin": "Toddy",
+        "facu": null,
+        "cristian": null,
+        "ariel": null,
+        "gonzalo": null,
+        "lucas": null,
+        "valen": null,
+        "juan": null
+      }
+    },
+    {
+      "equipoA": "Dulce Malbec",
+      "equipoB": "Rasta Negro",
+      "ganador": "Rasta Negro",
+      "votos": {
+        "tomi": "Rasta Negro",
+        "martin": null,
+        "facu": null,
+        "cristian": null,
+        "ariel": null,
+        "gonzalo": null,
+        "lucas": null,
+        "valen": null,
+        "juan": null
+      }
+    },
+    {
+      "equipoA": "Jorgito Negro",
+      "equipoB": "Havanna 70%",
+      "ganador": "Jorgito Negro",
+      "votos": {
+        "tomi": "Jorgito Negro",
+        "martin": null,
+        "facu": null,
+        "cristian": null,
+        "ariel": null,
+        "gonzalo": null,
+        "lucas": null,
+        "valen": null,
+        "juan": null
+      }
+    },
+    {
+      "equipoA": "Bon o Bon",
+      "equipoB": "Jorgito Blanco",
+      "ganador": "Bon o Bon",
+      "votos": {
+        "tomi": "Bon o Bon",
+        "martin": null,
+        "facu": null,
+        "cristian": null,
+        "ariel": null,
+        "gonzalo": null,
+        "lucas": null,
+        "valen": null,
+        "juan": null
+      }
+    },
+    {
+      "equipoA": "Rasta Blanco",
+      "equipoB": "Tri Shot",
+      "ganador": "Rasta Blanco",
+      "votos": {
+        "tomi": "Rasta Blanco",
+        "martin": null,
+        "facu": null,
+        "cristian": null,
+        "ariel": null,
+        "gonzalo": null,
+        "lucas": null,
+        "valen": null,
+        "juan": null
+      }
+    }
+  ],
+  "cuartos": [
+    {
+      "equipoA": "Havanna Negro",
+      "equipoB": "Fantoche Triple Negro",
+      "ganador": "Fantoche Triple Negro",
+      "votos": {
+        "tomi": "Fantoche Triple Negro",
+        "martin": null,
+        "facu": null,
+        "cristian": null,
+        "ariel": null,
+        "gonzalo": null,
+        "lucas": null,
+        "valen": null,
+        "juan": null
+      }
+    },
+    {
+      "equipoA": "Fulbito",
+      "equipoB": "Pepito",
+      "ganador": "Pepito",
+      "votos": {
+        "tomi": "Pepito",
+        "martin": null,
+        "facu": null,
+        "cristian": null,
+        "ariel": null,
+        "gonzalo": null,
+        "lucas": null,
+        "valen": null,
+        "juan": null
+      }
+    },
+    {
+      "equipoA": "Rasta Negro",
+      "equipoB": "Jorgito Negro",
+      "ganador": "Jorgito Negro",
+      "votos": {
+        "tomi": "Jorgito Negro",
+        "martin": null,
+        "facu": null,
+        "cristian": null,
+        "ariel": null,
+        "gonzalo": null,
+        "lucas": null,
+        "valen": null,
+        "juan": null
+      }
+    },
+    {
+      "equipoA": "Bon o Bon",
+      "equipoB": "Rasta Blanco",
+      "ganador": "Bon o Bon",
+      "votos": {
+        "tomi": "Bon o Bon",
+        "martin": null,
+        "facu": null,
+        "cristian": null,
+        "ariel": null,
+        "gonzalo": null,
+        "lucas": null,
+        "valen": null,
+        "juan": null
+      }
+    }
+  ],
+  "semis": [
+    {
+      "equipoA": "Fantoche Triple Negro",
+      "equipoB": "Pepito",
+      "ganador": "Fantoche Triple Negro",
+      "votos": {
+        "tomi": "Fantoche Triple Negro",
+        "martin": null,
+        "facu": null,
+        "cristian": null,
+        "ariel": null,
+        "gonzalo": null,
+        "lucas": null,
+        "valen": null,
+        "juan": null
+      }
+    },
+    {
+      "equipoA": "Jorgito Negro",
+      "equipoB": "Bon o Bon",
+      "ganador": "Jorgito Negro",
+      "votos": {
+        "tomi": "Jorgito Negro",
+        "martin": null,
+        "facu": null,
+        "cristian": null,
+        "ariel": null,
+        "gonzalo": null,
+        "lucas": null,
+        "valen": null,
+        "juan": null
+      }
+    }
+  ],
+  "final": [
+    {
+      "equipoA": "Fantoche Triple Negro",
+      "equipoB": "Jorgito Negro",
+      "ganador": "Jorgito Negro",
+      "votos": {
+        "tomi": "Jorgito Negro",
+        "martin": "Fantoche Triple Negro",
+        "facu": "Jorgito Negro",
+        "cristian": "Fantoche Triple Negro",
+        "ariel": "Jorgito Negro",
+        "gonzalo": "Fantoche Triple Negro",
+        "lucas": "Jorgito Negro",
+        "valen": "Fantoche Triple Negro",
+        "juan": "Jorgito Negro"
+      }
+    }
+  ]
+}

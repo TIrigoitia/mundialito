@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torneo de Eliminación</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; padding: 20px; }
+        h1 { text-align: center; color: #333; }
+        .container { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px; }
+        .fase-column { min-width: 320px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);overflow-y: scroll; max-height: 700px; }
+        .fase-title { text-transform: capitalize; text-align: center; color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-bottom: 15px; }
+        
+        .partido-card { border: 1px solid #e1e4e8; border-radius: 6px; padding: 10px; margin-bottom: 15px; background-color: #fff; }
+        .equipos { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 10px; font-size: 1.1em; }
+        .vs { color: #888; font-size: 0.9em; align-self: center; }
+        
+        .votos-section { background-color: #f8f9fa; padding: 10px; border-radius: 4px; font-size: 0.9em; }
+        .voto-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        .voto-input { width: 120px; padding: 4px; border: 1px solid #ced4da; border-radius: 3px; }
+        
+        .ganador-badge { display: block; text-align: center; background-color: #d4edda; color: #155724; padding: 5px; border-radius: 4px; margin-top: 10px; font-weight: bold; }
+        
+        .btn-action { width: 100%; padding: 8px; margin-top: 5px; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 4px; }
+        .btn-action:hover { background-color: #0056b3; }
+        .btn-avanzar { background-color: #28a745; margin-top: 20px; font-size: 1.1em; }
+        .btn-avanzar:hover { background-color: #218838; }
+
+        /* Highlight champion */
+        .campeon { background: gold; color: black; border: 1px solid goldenrod; }
+
+        /* Bracket Styles */
+        .bracket-section { margin-top: 40px; padding-top: 20px; border-top: 2px solid #e1e4e8; }
+        .bracket-container { display: flex; justify-content: center; overflow-x: auto ; padding: 20px 0; }
+        .bracket-round { display: flex; flex-direction: column; justify-content: space-around; margin: 0 15px; width: 180px; height: 600px; flex-shrink: 0; }
+        .bracket-match { background: #fff; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 0.9em; box-shadow: 0 1px 2px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 4px; position: relative; }
+        .bracket-match .team { padding: 2px 4px; border-radius: 2px; display: flex; justify-content: space-between; }
+        .bracket-match .winner { background-color: #d4edda; color: #155724; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>🏆 Mundial alfajores IOMA 2025 y asociados</h1>
+    <div id="app" class="container">
+        <!-- El contenido se carga dinámicamente aquí -->
+    </div>
+
+    <div class="bracket-section">
+        <h2 style="text-align: center; color: #333;">Cuadro Eliminatorio</h2>
+        <div id="bracket-view" class="bracket-container">
+            <!-- El cuadro se carga dinámicamente aquí -->
+        </div>
+    </div>
+
+    <script>
+        const fasesOrder = ['octavos', 'cuartos', 'semis', 'final'];
+        // Cambia esto por la URL de tu servidor si despliegas el backend separado (ej: 'https://mi-api.onrender.com')
+        const API_BASE_URL = ''; 
+
+        async function cargarTorneo() {
+            const response = await fetch(`${API_BASE_URL}/api/torneo`);
+            const partidos = await response.json();
+            renderizarTorneo(partidos);
+            renderizarBracket(partidos);
+        }
+
+        function renderizarTorneo(partidos) {
+            const container = document.getElementById('app');
+            container.innerHTML = '';
+
+            fasesOrder.forEach((faseNombre, index) => {
+                if (!partidos[faseNombre]) return;
+
+                const col = document.createElement('div');
+                col.className = 'fase-column';
+                
+                const titulo = document.createElement('h2');
+                titulo.className = 'fase-title';
+                titulo.innerText = faseNombre;
+                col.appendChild(titulo);
+
+                partidos[faseNombre].forEach((partido, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'partido-card';
+                    
+                    // Equipos
+                    const equipoA = partido.equipoA || '???';
+                    const equipoB = partido.equipoB || '???';
+                    
+                    let html = `
+                        <div class="equipos">
+                            <span>${equipoA}</span>
+                            <span class="vs">vs</span>
+                            <span>${equipoB}</span>
+                        </div>
+                    `;
+
+                    // Sección de Votos
+                    if (equipoA !== '???' && equipoB !== '???') {
+                        html += `<div class="votos-section">`;
+                        for (const votante in partido.votos) {
+                            const votoActual = partido.votos[votante] || '';
+                            html += `
+                                <div class="voto-row">
+                                    <label>${votante}:</label>
+                                    <select class="voto-input" onchange="votar('${faseNombre}', ${idx}, '${votante}', this.value)">
+                                        <option value="" ${votoActual === '' ? 'selected' : ''}>-</option>
+                                        <option value="${equipoA}" ${votoActual === equipoA ? 'selected' : ''}>${equipoA}</option>
+                                        <option value="${equipoB}" ${votoActual === equipoB ? 'selected' : ''}>${equipoB}</option>
+                                    </select>
+                                </div>
+                            `;
+                        }
+                        html += `</div>`;
+                    }
+
+                    // Ganador
+                    if (partido.ganador) {
+                        const esCampeon = faseNombre === 'final';
+                        html += `<div class="ganador-badge ${esCampeon ? 'campeon' : ''}">
+                                    ${esCampeon ? '🏆 CAMPEÓN: ' : 'Ganador: '} ${partido.ganador}
+                                 </div>`;
+                    }
+
+                    card.innerHTML = html;
+                    col.appendChild(card);
+                });
+
+                // Botón para avanzar fase (si no es la final)
+                if (index < fasesOrder.length - 1) {
+                    const siguienteFase = fasesOrder[index + 1];
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-action btn-avanzar';
+                    btn.innerText = `Armar ${siguienteFase} ➡️`;
+                    btn.onclick = () => avanzarFase(faseNombre, siguienteFase);
+                    col.appendChild(btn);
+                }
+
+                container.appendChild(col);
+            });
+        }
+
+        function renderizarBracket(partidos) {
+            const container = document.getElementById('bracket-view');
+            container.innerHTML = '';
+
+            // Helper para crear columna
+            const createRound = (matches) => {
+                const col = document.createElement('div');
+                col.className = 'bracket-round';
+                if (matches) {
+                    matches.forEach(partido => {
+                        const card = document.createElement('div');
+                        card.className = 'bracket-match';
+                        
+                        const equipoA = partido.equipoA || '???';
+                        const equipoB = partido.equipoB || '???';
+                        const ganador = partido.ganador;
+
+                        card.innerHTML = `
+                            <div class="team ${ganador === equipoA ? 'winner' : ''}"><span>${equipoA}</span></div>
+                            <div class="team ${ganador === equipoB ? 'winner' : ''}"><span>${equipoB}</span></div>
+                        `;
+                        col.appendChild(card);
+                    });
+                }
+                return col;
+            };
+
+            // Lado Izquierdo
+            if (partidos.octavos) container.appendChild(createRound(partidos.octavos.slice(0, 4)));
+            if (partidos.cuartos) container.appendChild(createRound(partidos.cuartos.slice(0, 2)));
+            if (partidos.semis) container.appendChild(createRound(partidos.semis.slice(0, 1)));
+
+            // Final
+            if (partidos.final) container.appendChild(createRound(partidos.final));
+
+            // Lado Derecho
+            if (partidos.semis) container.appendChild(createRound(partidos.semis.slice(1, 2)));
+            if (partidos.cuartos) container.appendChild(createRound(partidos.cuartos.slice(2, 4)));
+            if (partidos.octavos) container.appendChild(createRound(partidos.octavos.slice(4, 8)));
+        }
+
+        async function votar(fase, indice, votante, voto) {
+            await fetch(`${API_BASE_URL}/api/votar`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ fase: fase, indicePartido: indice, votante, voto })
+            });
+            cargarTorneo(); // Recargar para ver ganador actualizado
+        }
+
+        async function avanzarFase(faseActual, faseSiguiente) {
+            if(!confirm(`¿Estás seguro de cerrar ${faseActual} y generar ${faseSiguiente}?`)) return;
+
+            const res = await fetch(`${API_BASE_URL}/api/avanzar-fase`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ faseActual, faseSiguiente })
+            });
+            
+            if (res.ok) {
+                cargarTorneo();
+            } else {
+                alert("Error al avanzar fase. Asegúrate de que todos los partidos tengan ganador.");
+            }
+        }
+
+        // Cargar al inicio
+        cargarTorneo();
+    </script>
+</body>
+</html>
